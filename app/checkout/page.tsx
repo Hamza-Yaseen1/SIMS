@@ -9,6 +9,7 @@ import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider, useProducts } from "@/lib/product-context"
 import { CartProvider, useCart } from "@/lib/cart-context"
 import { SalesProvider, useSales, getNextSaleId } from "@/lib/sales-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { cn } from "@/lib/utils"
 import {
   ArrowLeft,
@@ -78,18 +79,22 @@ function CheckoutContent() {
     }
 
     setConfirming(true)
-    await new Promise((resolve) => setTimeout(resolve, 1200))
 
-    const { id, invoiceNumber } = getNextSaleId()
+    // Minimum delay for UX so the spinner is visible
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
+    const { id: saleId, invoiceNumber } = getNextSaleId()
     const date = new Date().toISOString()
 
+    // Reduce stock for each item
     cart.forEach((item) => {
-      const p = getProductStock(item.productId)
-      updateProduct(item.productId, { stock: Math.max(0, p - item.quantity) })
+      const stock = getProductStock(item.productId)
+      updateProduct(item.productId, { stock: Math.max(0, stock - item.quantity) })
     })
 
+    // Save sale to context and localStorage
     addSale({
-      id,
+      id: saleId,
       invoiceNumber,
       date,
       customerName,
@@ -104,22 +109,21 @@ function CheckoutContent() {
       notes: notes || undefined,
     })
 
-    clearCart()
-
     showToast(
-      `Sale ${id} completed! ${cartCount} item${cartCount > 1 ? "s" : ""} sold for ${currencySymbol}${cartTotal.toLocaleString()}`,
+      `Sale completed successfully! ${cartCount} item${cartCount > 1 ? "s" : ""} sold for ${currencySymbol}${cartTotal.toLocaleString()}`,
       "success"
     )
 
-    setConfirming(false)
-    router.push(`/invoice/${id}`)
+    // Navigate first, then clear cart after a tick to prevent empty-cart flash
+    router.push(`/invoice/${saleId}`)
+    setTimeout(() => clearCart(), 100)
   }, [cart, stockIssues, cartTotal, cartCount, customerName, paymentMethod, notes, getProductStock, updateProduct, addSale, clearCart, showToast, router])
 
   const handleCancel = useCallback(() => {
     router.push("/sales")
   }, [router])
 
-  if (cart.length === 0) {
+  if (cart.length === 0 && !confirming) {
     return (
       <div className="flex h-screen bg-zinc-50">
         <Sidebar forceActive="/sales" />
@@ -343,7 +347,7 @@ function CheckoutContent() {
                         {confirming ? (
                           <>
                             <Loader2 className="h-5 w-5 animate-spin" />
-                            Processing...
+                            Processing Sale...
                           </>
                         ) : (
                           <>
@@ -373,14 +377,16 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <SalesProvider>
-          <CartProvider>
-            <CheckoutContent />
-          </CartProvider>
-        </SalesProvider>
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <SalesProvider>
+            <CartProvider>
+              <CheckoutContent />
+            </CartProvider>
+          </SalesProvider>
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }

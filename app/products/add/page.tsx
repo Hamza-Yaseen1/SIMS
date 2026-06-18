@@ -7,6 +7,7 @@ import Sidebar from "@/components/dashboard/Sidebar"
 import Header from "@/components/dashboard/Header"
 import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider, useProducts } from "@/lib/product-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { categories } from "@/lib/mock-data"
 import { cn } from "@/lib/utils"
 import {
@@ -345,7 +346,7 @@ function AddProductForm() {
                       <img
                         src={imagePreview}
                         alt="Product preview"
-                        className="h-40 w-40 object-cover rounded-lg border border-zinc-200"
+                        className="h-32 w-32 sm:h-40 sm:w-40 object-cover rounded-lg border border-zinc-200"
                       />
                       <button
                         type="button"
@@ -420,10 +421,12 @@ function AddProductForm() {
 
 export default function AddProductPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <AddProductForm />
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <AddProductForm />
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }

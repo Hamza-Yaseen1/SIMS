@@ -8,8 +8,8 @@ export default function Header() {
   const [showDropdown, setShowDropdown] = useState(false)
 
   return (
-    <header className="flex items-center justify-between h-16 px-6 border-b border-zinc-200 bg-white">
-      <div className="flex items-center gap-4 flex-1">
+    <header className="flex items-center justify-between h-16 px-4 md:px-6 border-b border-zinc-200 bg-white">
+      <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0 pl-10 md:pl-0">
         <div className="relative max-w-md w-full">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
           <input
@@ -20,7 +20,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 md:gap-3 shrink-0">
         <button className="relative p-2 rounded-lg text-zinc-500 hover:bg-zinc-50 hover:text-zinc-700 transition-colors">
           <Bell className="h-5 w-5" />
           <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
@@ -31,7 +31,7 @@ export default function Header() {
             onClick={() => setShowDropdown(!showDropdown)}
             className="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg hover:bg-zinc-50 transition-colors"
           >
-            <div className="h-8 w-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-sm font-medium">
+            <div className="h-8 w-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-sm font-medium shrink-0">
               A
             </div>
             <div className="hidden sm:block text-left">

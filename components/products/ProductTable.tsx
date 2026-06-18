@@ -250,9 +250,12 @@ export default function ProductTable({ products, onEdit, onDelete }: ProductTabl
 
       {totalPages > 1 && (
         <div className="flex items-center justify-between px-5 py-3 border-t border-zinc-100">
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-500 hidden sm:block">
             Showing {(page - 1) * ITEMS_PER_PAGE + 1}–{Math.min(page * ITEMS_PER_PAGE, sorted.length)} of{" "}
             {sorted.length} products
+          </p>
+          <p className="text-xs text-zinc-500 sm:hidden">
+            {page}/{totalPages}
           </p>
           <div className="flex items-center gap-1">
             <button
@@ -262,20 +265,29 @@ export default function ProductTable({ products, onEdit, onDelete }: ProductTabl
             >
               Prev
             </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                onClick={() => setPage(p)}
-                className={cn(
-                  "px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
-                  p === page
-                    ? "bg-emerald-600 text-white"
-                    : "text-zinc-600 bg-white border border-zinc-200 hover:bg-zinc-50"
-                )}
-              >
-                {p}
-              </button>
-            ))}
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter((p) => {
+                if (totalPages <= 5) return true
+                return p === 1 || p === totalPages || Math.abs(p - page) <= 1
+              })
+              .map((p, idx, arr) => (
+                <span key={p} className="contents">
+                  {idx > 0 && arr[idx - 1] !== p - 1 && (
+                    <span className="px-1 text-xs text-zinc-400 hidden sm:inline">...</span>
+                  )}
+                  <button
+                    onClick={() => setPage(p)}
+                    className={cn(
+                      "px-3 py-1.5 text-xs font-medium rounded-md transition-colors hidden sm:inline-block",
+                      p === page
+                        ? "bg-emerald-600 text-white"
+                        : "text-zinc-600 bg-white border border-zinc-200 hover:bg-zinc-50"
+                    )}
+                  >
+                    {p}
+                  </button>
+                </span>
+              ))}
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}

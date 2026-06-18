@@ -9,6 +9,7 @@ import ProductModal from "@/components/products/ProductModal"
 import DeleteConfirmDialog from "@/components/products/DeleteConfirmDialog"
 import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider, useProducts } from "@/lib/product-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { categories, type ProductItem } from "@/lib/mock-data"
 
 function ProductsContent() {
@@ -112,10 +113,12 @@ function ProductsContent() {
 
 export default function ProductsPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <ProductsContent />
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <ProductsContent />
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }

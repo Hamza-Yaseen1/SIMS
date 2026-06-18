@@ -6,6 +6,7 @@ import Sidebar from "@/components/dashboard/Sidebar"
 import Header from "@/components/dashboard/Header"
 import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider, useProducts } from "@/lib/product-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { cn } from "@/lib/utils"
 import {
   AlertTriangle,
@@ -268,10 +269,12 @@ function LowStockContent() {
 
 export default function LowStockPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <LowStockContent />
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <LowStockContent />
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }

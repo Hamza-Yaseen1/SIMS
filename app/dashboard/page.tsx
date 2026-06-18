@@ -4,6 +4,7 @@ import Sidebar from "@/components/dashboard/Sidebar"
 import Header from "@/components/dashboard/Header"
 import { ProductProvider } from "@/lib/product-context"
 import { SalesProvider } from "@/lib/sales-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import MetricCards from "@/components/dashboard/MetricCards"
 import RecentSales from "@/components/dashboard/RecentSales"
 import LowStockAlerts from "@/components/dashboard/LowStockAlerts"
@@ -49,10 +50,12 @@ function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <ProductProvider>
-      <SalesProvider>
-        <DashboardContent />
-      </SalesProvider>
-    </ProductProvider>
+    <SidebarProvider>
+      <ProductProvider>
+        <SalesProvider>
+          <DashboardContent />
+        </SalesProvider>
+      </ProductProvider>
+    </SidebarProvider>
   )
 }

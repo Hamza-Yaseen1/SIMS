@@ -60,7 +60,7 @@ export default function RecentSales() {
             <tr className="border-b border-zinc-100">
               <th className="text-left px-5 py-3 font-medium text-zinc-500 text-xs uppercase tracking-wider">Date</th>
               <th className="text-left px-5 py-3 font-medium text-zinc-500 text-xs uppercase tracking-wider">Customer</th>
-              <th className="text-left px-5 py-3 font-medium text-zinc-500 text-xs uppercase tracking-wider">Items</th>
+              <th className="text-left px-5 py-3 font-medium text-zinc-500 text-xs uppercase tracking-wider hidden sm:table-cell">Items</th>
               <th className="text-right px-5 py-3 font-medium text-zinc-500 text-xs uppercase tracking-wider">Amount</th>
             </tr>
           </thead>
@@ -79,7 +79,7 @@ export default function RecentSales() {
                 <td className="px-5 py-3 text-zinc-900 font-medium">
                   {sale.customerName}
                 </td>
-                <td className="px-5 py-3 text-zinc-700">
+                <td className="px-5 py-3 text-zinc-700 hidden sm:table-cell">
                   {sale.items.map((item) => item.name).join(", ")}
                 </td>
                 <td className="px-5 py-3 text-zinc-900 font-medium text-right">

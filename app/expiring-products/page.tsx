@@ -5,6 +5,7 @@ import Link from "next/link"
 import Sidebar from "@/components/dashboard/Sidebar"
 import Header from "@/components/dashboard/Header"
 import { ProductProvider, useProducts } from "@/lib/product-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { cn } from "@/lib/utils"
 import {
   Search,
@@ -290,8 +291,10 @@ function ExpiringProductsContent() {
 
 export default function ExpiringProductsPage() {
   return (
-    <ProductProvider>
-      <ExpiringProductsContent />
-    </ProductProvider>
+    <SidebarProvider>
+      <ProductProvider>
+        <ExpiringProductsContent />
+      </ProductProvider>
+    </SidebarProvider>
   )
 }

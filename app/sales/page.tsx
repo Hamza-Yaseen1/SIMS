@@ -7,6 +7,7 @@ import Header from "@/components/dashboard/Header"
 import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider, useProducts } from "@/lib/product-context"
 import { CartProvider, useCart } from "@/lib/cart-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { cn } from "@/lib/utils"
 import {
   Search,
@@ -57,7 +58,7 @@ function PosContent() {
       <Sidebar />
       <div className="flex flex-1 flex-col min-w-0">
         <Header />
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 flex-col md:flex-row overflow-hidden">
           {/* ─── Left Side: Product Selection ─── */}
           <div className="flex flex-col flex-1 min-w-0 p-4 md:p-6 lg:p-8 overflow-y-auto">
             <div className="mb-5">
@@ -122,7 +123,7 @@ function PosContent() {
           </div>
 
           {/* ─── Right Side: Cart / Bill ─── */}
-          <div className="w-full md:w-80 xl:w-96 shrink-0 border-l border-zinc-200 bg-white flex flex-col">
+          <div className="w-full md:w-80 xl:w-96 shrink-0 border-t md:border-t-0 md:border-l border-zinc-200 bg-white flex flex-col max-h-64 md:max-h-none">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-zinc-100">
               <div className="flex items-center gap-2">
                 <Receipt className="h-5 w-5 text-zinc-500" />
@@ -307,12 +308,14 @@ function ProductCard({
 
 export default function SalesPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <CartProvider>
-          <PosContent />
-        </CartProvider>
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <CartProvider>
+            <PosContent />
+          </CartProvider>
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }

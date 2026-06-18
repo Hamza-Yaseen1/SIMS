@@ -134,7 +134,7 @@ export default function ProductModal({ open, onClose, onSave, product }: Product
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-zinc-700 mb-1">Sale Price (₹)</label>
               <input
@@ -172,7 +172,7 @@ export default function ProductModal({ open, onClose, onSave, product }: Product
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-zinc-700 mb-1">Manufacturing Date</label>
               <input

@@ -7,6 +7,7 @@ import Header from "@/components/dashboard/Header"
 import { ToastProvider, useToast } from "@/components/products/Toast"
 import { ProductProvider } from "@/lib/product-context"
 import { SalesProvider, useSales } from "@/lib/sales-context"
+import { SidebarProvider } from "@/lib/sidebar-context"
 import { cn } from "@/lib/utils"
 import {
   Search,
@@ -242,28 +243,28 @@ function SalesHistoryContent() {
 
             {/* Custom Date Range */}
             {dateFilter === "custom" && (
-              <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg border border-zinc-200">
-                <div>
+              <div className="flex flex-col sm:flex-row items-start sm:items-end gap-3 p-3 bg-zinc-50 rounded-lg border border-zinc-200">
+                <div className="w-full sm:w-auto">
                   <label className="block text-xs font-medium text-zinc-500 mb-1">From</label>
                   <input
                     type="date"
                     value={customStart}
                     onChange={(e) => { setCustomStart(e.target.value); setPage(1) }}
-                    className="px-3 py-1.5 text-sm border border-zinc-200 rounded-lg bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-colors"
+                    className="w-full sm:w-auto px-3 py-1.5 text-sm border border-zinc-200 rounded-lg bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-colors"
                   />
                 </div>
-                <div>
+                <div className="w-full sm:w-auto">
                   <label className="block text-xs font-medium text-zinc-500 mb-1">To</label>
                   <input
                     type="date"
                     value={customEnd}
                     onChange={(e) => { setCustomEnd(e.target.value); setPage(1) }}
-                    className="px-3 py-1.5 text-sm border border-zinc-200 rounded-lg bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-colors"
+                    className="w-full sm:w-auto px-3 py-1.5 text-sm border border-zinc-200 rounded-lg bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-colors"
                   />
                 </div>
                 <button
                   onClick={resetCustom}
-                  className="mt-4 px-3 py-1.5 text-xs font-medium text-zinc-600 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors"
+                  className="px-3 py-1.5 text-xs font-medium text-zinc-600 bg-white border border-zinc-200 rounded-lg hover:bg-zinc-50 transition-colors shrink-0"
                 >
                   Reset
                 </button>
@@ -385,9 +386,12 @@ function SalesHistoryContent() {
               {/* Pagination */}
               {filtered.length > ITEMS_PER_PAGE && (
                 <div className="flex items-center justify-between px-5 py-3 border-t border-zinc-100">
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-zinc-500 hidden sm:block">
                     Showing {(page - 1) * ITEMS_PER_PAGE + 1}–{Math.min(page * ITEMS_PER_PAGE, filtered.length)} of{" "}
                     {filtered.length} entries
+                  </p>
+                  <p className="text-xs text-zinc-500 sm:hidden">
+                    {page}/{totalPages}
                   </p>
                   <div className="flex items-center gap-1">
                     <button
@@ -397,20 +401,29 @@ function SalesHistoryContent() {
                     >
                       Prev
                     </button>
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                      <button
-                        key={p}
-                        onClick={() => setPage(p)}
-                        className={cn(
-                          "px-3 py-1.5 text-xs font-medium rounded-md transition-colors",
-                          p === page
-                            ? "bg-emerald-600 text-white"
-                            : "text-zinc-600 bg-white border border-zinc-200 hover:bg-zinc-50"
-                        )}
-                      >
-                        {p}
-                      </button>
-                    ))}
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter((p) => {
+                        if (totalPages <= 5) return true
+                        return p === 1 || p === totalPages || Math.abs(p - page) <= 1
+                      })
+                      .map((p, idx, arr) => (
+                        <span key={p} className="contents">
+                          {idx > 0 && arr[idx - 1] !== p - 1 && (
+                            <span className="px-1 text-xs text-zinc-400 hidden sm:inline">...</span>
+                          )}
+                          <button
+                            onClick={() => setPage(p)}
+                            className={cn(
+                              "px-3 py-1.5 text-xs font-medium rounded-md transition-colors hidden sm:inline-block",
+                              p === page
+                                ? "bg-emerald-600 text-white"
+                                : "text-zinc-600 bg-white border border-zinc-200 hover:bg-zinc-50"
+                            )}
+                          >
+                            {p}
+                          </button>
+                        </span>
+                      ))}
                     <button
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                       disabled={page === totalPages}
@@ -431,12 +444,14 @@ function SalesHistoryContent() {
 
 export default function SalesHistoryPage() {
   return (
-    <ToastProvider>
-      <ProductProvider>
-        <SalesProvider>
-          <SalesHistoryContent />
-        </SalesProvider>
-      </ProductProvider>
-    </ToastProvider>
+    <SidebarProvider>
+      <ToastProvider>
+        <ProductProvider>
+          <SalesProvider>
+            <SalesHistoryContent />
+          </SalesProvider>
+        </ProductProvider>
+      </ToastProvider>
+    </SidebarProvider>
   )
 }
